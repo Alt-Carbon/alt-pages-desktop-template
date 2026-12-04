@@ -715,12 +715,16 @@ function runDialog() {
 }
 
 /* Display properties: wallpaper (saved in localStorage), theme, classic */
+// What's picked here stays in this browser, which owners trying their own site didn't know (Arya's
+// test, 4 Dec 2026): so the dialog says so, and points the owner to the setting everyone sees.
+const MINE = `Only for you, in this browser: everyone else sees ${escH(DATA.first)}’s wallpaper. Your site? <a class="lnkbtn" href="/admin/#/settings">Set it for everyone in your editor</a>, under Site settings, Desktop.`;
 function displayDialog() {
   const theme = store.get("theme", "day"), cur = wallKey();
   const sw = Object.entries(WALLS).map(([k, w]) => `<button class="sw" data-wall="${k}" aria-pressed="${cur === k}"><span class="th${k === "custom" && !customImg ? " add" : ""}" data-th="${k}"></span>${w.label}</button>`).join("");
   dialog("Display properties", `<div><p class="lab">Wallpaper</p><div class="swatches">${sw}</div>
       <p class="wallnote" id="wallnote">${customImg ? '<button class="lnkbtn" data-pick>Choose a different picture…</button>' : ""}</p>
-      <input type="file" accept="image/*" id="wallfile" hidden></div>
+      <input type="file" accept="image/*" id="wallfile" hidden>
+      <p class="wallnote">${MINE}</p></div>
     <div><p class="lab">Theme</p><div class="seg" data-theme-seg><button data-t="day" aria-pressed="${theme === "day"}">Day</button><button data-t="night" aria-pressed="${theme === "night"}">Night</button></div></div>
     <div><p class="lab">Appearance</p><div class="seg" data-cls-seg><button data-c="0" aria-pressed="${!store.get("classic", false)}">Paper and ink</button><button data-c="1" aria-pressed="${store.get("classic", false)}">Classic</button></div></div>`, "",
     [{ label: "OK", primary: true }], 560);

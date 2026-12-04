@@ -386,6 +386,7 @@ mark.mn:hover,mark.mn.on{background:color-mix(in srgb,var(--accent) 36%,transpar
 .sw:hover .th{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
 .wallnote{font-size:var(--fs-xs);color:var(--mute);margin:10px 0 0}
 .wallnote:empty{display:none}
+.wallnote a{color:inherit}
 .dlgbody .seg{display:flex}
 .dlgbody .seg button{flex:1;padding:5px 8px;white-space:nowrap;border:1px solid var(--ink);margin-left:-1px;font-size:var(--fs-sm);cursor:pointer;background:var(--paper)}
 .dlgbody .seg button:first-child{margin-left:0}
